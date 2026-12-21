@@ -1,0 +1,73 @@
+{
+  "rows": 2000000,
+  "python": "3.13.18",
+  "cpu_count": 2,
+  "ingest_strategies_5k_rows": {
+    "row_by_row_insert": {
+      "rows": 5000,
+      "seconds": 0.851,
+      "rows_per_sec": 5875
+    },
+    "executemany": {
+      "rows": 5000,
+      "seconds": 0.045,
+      "rows_per_sec": 111263
+    },
+    "copy": {
+      "rows": 5000,
+      "seconds": 0.026,
+      "rows_per_sec": 192722
+    }
+  },
+  "bulk_ingest": {
+    "rows_loaded": 2000000,
+    "seconds": 10.55,
+    "rows_per_sec": 189517
+  },
+  "indexing": {
+    "index_build_seconds": 2.9,
+    "queries": {
+      "range_by_source_and_time": {
+        "before_ms": 71.88,
+        "before_plan": "Seq Scan",
+        "after_ms": 0.09,
+        "after_plan": "Bitmap Index Scan",
+        "speedup_x": 798.6
+      },
+      "top_scores_for_source": {
+        "before_ms": 78.52,
+        "before_plan": "Seq Scan",
+        "after_ms": 0.035,
+        "after_plan": "Index Scan",
+        "speedup_x": 2243.3
+      },
+      "jsonb_tag_lookup": {
+        "before_ms": 186.96,
+        "before_plan": "Seq Scan",
+        "after_ms": 89.759,
+        "after_plan": "Bitmap Index Scan",
+        "speedup_x": 2.1
+      }
+    }
+  },
+  "job_queue_skip_locked": {
+    "1_workers": {
+      "jobs": 400,
+      "done": 400,
+      "seconds": 4.8,
+      "jobs_per_sec": 83
+    },
+    "4_workers": {
+      "jobs": 400,
+      "done": 400,
+      "seconds": 1.29,
+      "jobs_per_sec": 309
+    },
+    "16_workers": {
+      "jobs": 400,
+      "done": 400,
+      "seconds": 0.43,
+      "jobs_per_sec": 923
+    }
+  }
+}
